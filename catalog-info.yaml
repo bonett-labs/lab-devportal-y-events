@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: lab-devportal-y-events
+  description: "Fila SQS de eventos (develop) do bucket lab-devportal-y, criada pelo template aws-s3-devportal-teste"
+  annotations:
+    github.com/project-slug: bonett-labs/lab-devportal-y-events
+    devportal.io/github-workflow: devops-terraform-apply.yaml
+    devportal.io/github-branch: develop
+spec:
+  type: sqs-queue
+  owner: platform-team
+  # A dependência real vai na direção oposta: é o bucket que depende
+  # dessa fila já existir (ver catalog-info.yaml do skeleton do
+  # bucket). O Backstage deriva sozinho a relação inversa
+  # (dependencyOf) aqui, sem precisar declarar nada neste arquivo.
